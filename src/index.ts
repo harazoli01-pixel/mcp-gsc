@@ -5803,7 +5803,7 @@ export const defaultHandler = {
           headers: {
             'content-type': 'text/html; charset=utf-8',
             'cache-control': 'no-store',
-            'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+            'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://accounts.google.com https://claude.ai https://claude.com; base-uri 'none'; frame-ancestors 'none'",
             'referrer-policy': 'no-referrer',
             'x-content-type-options': 'nosniff',
             'x-frame-options': 'DENY',
