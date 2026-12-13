@@ -1,0 +1,56 @@
+// Cloudflare Worker configuration for mcp-gsc.
+//
+// lengyelkeramia.hu deployment (2026-12-13): KV ids filled in, readwrite mode.
+{
+  "name": "mcp-gsc",
+  "main": "src/entrypoint.ts",
+  "compatibility_date": "2026-05-19",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "secrets": {
+    "required": ["GOOGLE_CLIENT_SECRET", "TOKEN_ENCRYPTION_KEY"]
+  },
+  "vars": {
+    "GSC_ACCESS_MODE": "readwrite"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "916ee6f6c29943688044a69c9a789b69"
+    },
+    {
+      "binding": "USER_KV",
+      "id": "2f35bbf01c184a65b649738a3cc47800"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MCP_OBJECT",
+        "class_name": "GscMcpAgent"
+      },
+      {
+        "name": "PENDING_AUTH_STATE",
+        "class_name": "PendingAuthState"
+      },
+      {
+        "name": "TOOL_RATE_LIMITER",
+        "class_name": "ToolRateLimiter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["GscMcpAgent"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["PendingAuthState"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["ToolRateLimiter"]
+    }
+  ]
+}
